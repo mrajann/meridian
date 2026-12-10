@@ -1,0 +1,2299 @@
+[
+ {
+  "incident_id": "alert-baseline-analytics-api-disk_full",
+  "alert": "analytics-api: writes being refused or new work no longer being accepted",
+  "timestamp": "2026-02-28T01:07:33Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "analytics-api",
+   "root_cause_category": "disk_full",
+   "correct_runbook": "runbook-vocab-analytics-api-disk_full-16",
+   "affected_services": [
+    "analytics-api"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-api-gateway-5xx_errors",
+  "alert": "api-gateway: an elevated 5xx error rate",
+  "timestamp": "2026-02-26T07:51:31Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "api-gateway",
+   "root_cause_category": "5xx_errors",
+   "correct_runbook": "runbook-vocab-api-gateway-5xx_errors-2",
+   "affected_services": [
+    "api-gateway"
+   ],
+   "escalation_team": "edge-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-auth-service-connection_pool_exhaustion",
+  "alert": "auth-service: requests stalling while waiting on a database connection",
+  "timestamp": "2026-03-08T10:03:48Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "auth-service",
+   "root_cause_category": "connection_pool_exhaustion",
+   "correct_runbook": "runbook-vocab-auth-service-connection_pool_exhaustion-18",
+   "affected_services": [
+    "auth-service"
+   ],
+   "escalation_team": "identity-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-cart-service-race_condition",
+  "alert": "cart-service: inconsistent or duplicated state under concurrent load",
+  "timestamp": "2026-01-11T06:30:58Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "cart-service",
+   "root_cause_category": "race_condition",
+   "correct_runbook": "runbook-vocab-cart-service-race_condition-7",
+   "affected_services": [
+    "cart-service"
+   ],
+   "escalation_team": "commerce-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-catalog-service-latency_spike",
+  "alert": "catalog-service: p99 latency above its SLO target",
+  "timestamp": "2026-01-11T11:21:59Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "catalog-service",
+   "root_cause_category": "latency_spike",
+   "correct_runbook": "runbook-vocab-catalog-service-latency_spike-27",
+   "affected_services": [
+    "catalog-service"
+   ],
+   "escalation_team": "commerce-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-cdn-config-latency_spike",
+  "alert": "cdn-config: p99 latency above its SLO target",
+  "timestamp": "2026-01-30T07:22:16Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "cdn-config",
+   "root_cause_category": "latency_spike",
+   "correct_runbook": "runbook-baseline-cdn-config-latency_spike",
+   "affected_services": [
+    "cdn-config"
+   ],
+   "escalation_team": "edge-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-chatbot-orchestrator-rate_limit_exhaustion",
+  "alert": "chatbot-orchestrator: requests queueing or being rejected outright",
+  "timestamp": "2026-01-16T06:50:00Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "chatbot-orchestrator",
+   "root_cause_category": "rate_limit_exhaustion",
+   "correct_runbook": "runbook-vocab-chatbot-orchestrator-rate_limit_exhaustion-4",
+   "affected_services": [
+    "chatbot-orchestrator"
+   ],
+   "escalation_team": "ai-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-checkout-api-upstream_timeout",
+  "alert": "checkout-api: elevated latency or errors tracing to one specific upstream call",
+  "timestamp": "2026-01-24T00:42:59Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "checkout-api",
+   "root_cause_category": "upstream_timeout",
+   "correct_runbook": "runbook-vocab-checkout-api-upstream_timeout-20",
+   "affected_services": [
+    "checkout-api"
+   ],
+   "escalation_team": "payments-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-ci-pipeline-job_failure",
+  "alert": "ci-pipeline: a batch or background job no longer producing fresh output",
+  "timestamp": "2026-01-21T18:05:24Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "ci-pipeline",
+   "root_cause_category": "job_failure",
+   "correct_runbook": "runbook-vocab-ci-pipeline-job_failure-19",
+   "affected_services": [
+    "ci-pipeline"
+   ],
+   "escalation_team": "platform-infra",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-cloudflare-cdn-third_party_outage",
+  "alert": "cloudflare-cdn: requests to an external provider failing or timing out",
+  "timestamp": "2026-03-03T13:01:57Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "cloudflare-cdn",
+   "root_cause_category": "third_party_outage",
+   "correct_runbook": "runbook-vocab-cloudflare-cdn-third_party_outage-6",
+   "affected_services": [
+    "cloudflare-cdn"
+   ],
+   "escalation_team": "external",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-config-service-job_failure",
+  "alert": "config-service: a batch or background job no longer producing fresh output",
+  "timestamp": "2026-02-02T09:42:24Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "config-service",
+   "root_cause_category": "job_failure",
+   "correct_runbook": "runbook-vocab-config-service-job_failure-23",
+   "affected_services": [
+    "config-service"
+   ],
+   "escalation_team": "platform-infra",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-feature-flags-misconfiguration",
+  "alert": "feature-flags: unexpected behavior with no code change involved",
+  "timestamp": "2026-01-07T01:15:42Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "feature-flags",
+   "root_cause_category": "misconfiguration",
+   "correct_runbook": "runbook-cascade-root-cause-feature-flags-misconfiguration",
+   "affected_services": [
+    "feature-flags"
+   ],
+   "escalation_team": "platform-infra",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-inventory-service-5xx_errors",
+  "alert": "inventory-service: an elevated 5xx error rate",
+  "timestamp": "2026-03-15T09:59:05Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "inventory-service",
+   "root_cause_category": "5xx_errors",
+   "correct_runbook": "runbook-cascade-root-cause-inventory-service-5xx_errors",
+   "affected_services": [
+    "inventory-service"
+   ],
+   "escalation_team": "commerce-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-kafka-broker-disk_full",
+  "alert": "kafka-broker: writes being refused or new work no longer being accepted",
+  "timestamp": "2026-01-20T05:03:12Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "kafka-broker",
+   "root_cause_category": "disk_full",
+   "correct_runbook": "runbook-vocab-kafka-broker-disk_full-25",
+   "affected_services": [
+    "kafka-broker"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-llm-gateway-latency_spike",
+  "alert": "llm-gateway: p99 latency above its SLO target",
+  "timestamp": "2026-02-25T04:45:53Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "llm-gateway",
+   "root_cause_category": "latency_spike",
+   "correct_runbook": "runbook-baseline-llm-gateway-latency_spike",
+   "affected_services": [
+    "llm-gateway"
+   ],
+   "escalation_team": "ai-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-llm-gateway-latency_spike-2",
+  "alert": "llm-gateway: p99 latency above its SLO target (recurrence #2)",
+  "timestamp": "2026-01-31T06:31:28Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "llm-gateway",
+   "root_cause_category": "latency_spike",
+   "correct_runbook": "runbook-baseline-llm-gateway-latency_spike",
+   "affected_services": [
+    "llm-gateway"
+   ],
+   "escalation_team": "ai-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-llm-gateway-latency_spike-3",
+  "alert": "llm-gateway: p99 latency above its SLO target (recurrence #3)",
+  "timestamp": "2026-01-05T06:23:30Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "llm-gateway",
+   "root_cause_category": "latency_spike",
+   "correct_runbook": "runbook-baseline-llm-gateway-latency_spike",
+   "affected_services": [
+    "llm-gateway"
+   ],
+   "escalation_team": "ai-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-llm-gateway-rate_limit_exhaustion",
+  "alert": "llm-gateway: requests queueing or being rejected outright",
+  "timestamp": "2026-01-19T05:23:13Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "llm-gateway",
+   "root_cause_category": "rate_limit_exhaustion",
+   "correct_runbook": "runbook-vocab-llm-gateway-rate_limit_exhaustion-21",
+   "affected_services": [
+    "llm-gateway"
+   ],
+   "escalation_team": "ai-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-llm-gateway-rate_limit_exhaustion-2",
+  "alert": "llm-gateway: requests queueing or being rejected outright (recurrence #2)",
+  "timestamp": "2026-02-15T23:47:45Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "llm-gateway",
+   "root_cause_category": "rate_limit_exhaustion",
+   "correct_runbook": "runbook-vocab-llm-gateway-rate_limit_exhaustion-21",
+   "affected_services": [
+    "llm-gateway"
+   ],
+   "escalation_team": "ai-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-llm-gateway-rate_limit_exhaustion-3",
+  "alert": "llm-gateway: requests queueing or being rejected outright (recurrence #3)",
+  "timestamp": "2026-02-22T04:51:54Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "llm-gateway",
+   "root_cause_category": "rate_limit_exhaustion",
+   "correct_runbook": "runbook-vocab-llm-gateway-rate_limit_exhaustion-21",
+   "affected_services": [
+    "llm-gateway"
+   ],
+   "escalation_team": "ai-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-llm-gateway-upstream_timeout",
+  "alert": "llm-gateway: elevated latency or errors tracing to one specific upstream call",
+  "timestamp": "2026-02-04T15:43:49Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "llm-gateway",
+   "root_cause_category": "upstream_timeout",
+   "correct_runbook": "runbook-baseline-llm-gateway-upstream_timeout",
+   "affected_services": [
+    "llm-gateway"
+   ],
+   "escalation_team": "ai-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-llm-gateway-upstream_timeout-2",
+  "alert": "llm-gateway: elevated latency or errors tracing to one specific upstream call (recurrence #2)",
+  "timestamp": "2026-03-02T17:40:37Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "llm-gateway",
+   "root_cause_category": "upstream_timeout",
+   "correct_runbook": "runbook-baseline-llm-gateway-upstream_timeout",
+   "affected_services": [
+    "llm-gateway"
+   ],
+   "escalation_team": "ai-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-llm-gateway-upstream_timeout-3",
+  "alert": "llm-gateway: elevated latency or errors tracing to one specific upstream call (recurrence #3)",
+  "timestamp": "2026-02-09T03:40:12Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "llm-gateway",
+   "root_cause_category": "upstream_timeout",
+   "correct_runbook": "runbook-baseline-llm-gateway-upstream_timeout",
+   "affected_services": [
+    "llm-gateway"
+   ],
+   "escalation_team": "ai-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-notification-service-latency_spike",
+  "alert": "notification-service: p99 latency above its SLO target",
+  "timestamp": "2026-02-07T12:28:27Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "notification-service",
+   "root_cause_category": "latency_spike",
+   "correct_runbook": "runbook-baseline-notification-service-latency_spike",
+   "affected_services": [
+    "notification-service"
+   ],
+   "escalation_team": "growth-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-notification-service-latency_spike-2",
+  "alert": "notification-service: p99 latency above its SLO target (recurrence #2)",
+  "timestamp": "2026-02-01T22:33:01Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "notification-service",
+   "root_cause_category": "latency_spike",
+   "correct_runbook": "runbook-baseline-notification-service-latency_spike",
+   "affected_services": [
+    "notification-service"
+   ],
+   "escalation_team": "growth-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-notification-service-latency_spike-3",
+  "alert": "notification-service: p99 latency above its SLO target (recurrence #3)",
+  "timestamp": "2026-01-11T17:42:04Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "notification-service",
+   "root_cause_category": "latency_spike",
+   "correct_runbook": "runbook-baseline-notification-service-latency_spike",
+   "affected_services": [
+    "notification-service"
+   ],
+   "escalation_team": "growth-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-notification-service-quality_degradation",
+  "alert": "notification-service: output quality dropping with no traditional error signal",
+  "timestamp": "2026-01-05T09:06:47Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "notification-service",
+   "root_cause_category": "quality_degradation",
+   "correct_runbook": "runbook-baseline-notification-service-quality_degradation",
+   "affected_services": [
+    "notification-service"
+   ],
+   "escalation_team": "growth-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-notification-service-quality_degradation-2",
+  "alert": "notification-service: output quality dropping with no traditional error signal (recurrence #2)",
+  "timestamp": "2026-02-26T14:04:13Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "notification-service",
+   "root_cause_category": "quality_degradation",
+   "correct_runbook": "runbook-baseline-notification-service-quality_degradation",
+   "affected_services": [
+    "notification-service"
+   ],
+   "escalation_team": "growth-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-notification-service-quality_degradation-3",
+  "alert": "notification-service: output quality dropping with no traditional error signal (recurrence #3)",
+  "timestamp": "2026-01-10T18:59:33Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "notification-service",
+   "root_cause_category": "quality_degradation",
+   "correct_runbook": "runbook-baseline-notification-service-quality_degradation",
+   "affected_services": [
+    "notification-service"
+   ],
+   "escalation_team": "growth-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-notification-service-stale_data",
+  "alert": "notification-service: results or dashboards reflecting outdated state with no errors thrown",
+  "timestamp": "2026-01-08T18:45:08Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "notification-service",
+   "root_cause_category": "stale_data",
+   "correct_runbook": "runbook-vocab-notification-service-stale_data-11",
+   "affected_services": [
+    "notification-service"
+   ],
+   "escalation_team": "growth-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-notification-service-stale_data-2",
+  "alert": "notification-service: results or dashboards reflecting outdated state with no errors thrown (recurrence #2)",
+  "timestamp": "2026-03-11T09:44:27Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "notification-service",
+   "root_cause_category": "stale_data",
+   "correct_runbook": "runbook-vocab-notification-service-stale_data-11",
+   "affected_services": [
+    "notification-service"
+   ],
+   "escalation_team": "growth-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-notification-service-stale_data-3",
+  "alert": "notification-service: results or dashboards reflecting outdated state with no errors thrown (recurrence #3)",
+  "timestamp": "2026-02-09T05:05:10Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "notification-service",
+   "root_cause_category": "stale_data",
+   "correct_runbook": "runbook-vocab-notification-service-stale_data-11",
+   "affected_services": [
+    "notification-service"
+   ],
+   "escalation_team": "growth-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-postgres-primary-connection_pool_exhaustion",
+  "alert": "postgres-primary: requests stalling while waiting on a database connection",
+  "timestamp": "2026-01-08T22:19:32Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "postgres-primary",
+   "root_cause_category": "connection_pool_exhaustion",
+   "correct_runbook": "runbook-cascade-root-cause-postgres-primary-connection_pool_exhaustion",
+   "affected_services": [
+    "postgres-primary"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-postgres-primary-connection_pool_exhaustion-2",
+  "alert": "postgres-primary: requests stalling while waiting on a database connection (recurrence #2)",
+  "timestamp": "2026-02-05T21:48:48Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "postgres-primary",
+   "root_cause_category": "connection_pool_exhaustion",
+   "correct_runbook": "runbook-cascade-root-cause-postgres-primary-connection_pool_exhaustion",
+   "affected_services": [
+    "postgres-primary"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-postgres-primary-disk_full",
+  "alert": "postgres-primary: writes being refused or new work no longer being accepted",
+  "timestamp": "2026-03-03T15:20:31Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "postgres-primary",
+   "root_cause_category": "disk_full",
+   "correct_runbook": "runbook-cascade-root-cause-postgres-primary-disk_full",
+   "affected_services": [
+    "postgres-primary"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-postgres-primary-disk_full-2",
+  "alert": "postgres-primary: writes being refused or new work no longer being accepted (recurrence #2)",
+  "timestamp": "2026-02-07T11:31:32Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "postgres-primary",
+   "root_cause_category": "disk_full",
+   "correct_runbook": "runbook-cascade-root-cause-postgres-primary-disk_full",
+   "affected_services": [
+    "postgres-primary"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-postgres-primary-job_failure",
+  "alert": "postgres-primary: a batch or background job no longer producing fresh output",
+  "timestamp": "2026-02-17T00:34:35Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "postgres-primary",
+   "root_cause_category": "job_failure",
+   "correct_runbook": "runbook-cascade-root-cause-postgres-primary-job_failure",
+   "affected_services": [
+    "postgres-primary"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-postgres-primary-memory_leak",
+  "alert": "postgres-primary: gradually increasing memory usage and periodic restarts",
+  "timestamp": "2026-02-12T18:47:25Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "postgres-primary",
+   "root_cause_category": "memory_leak",
+   "correct_runbook": "runbook-baseline-postgres-primary-memory_leak",
+   "affected_services": [
+    "postgres-primary"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-postgres-primary-replication_lag",
+  "alert": "postgres-primary: reads returning stale or out-of-date data",
+  "timestamp": "2026-02-02T12:53:01Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "postgres-primary",
+   "root_cause_category": "replication_lag",
+   "correct_runbook": "runbook-cascade-root-cause-postgres-primary-replication_lag",
+   "affected_services": [
+    "postgres-primary"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-baseline-postgres-primary-replication_lag-2",
+  "alert": "postgres-primary: reads returning stale or out-of-date data (recurrence #2)",
+  "timestamp": "2026-02-05T10:06:42Z",
+  "case": "baseline",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "postgres-primary",
+   "root_cause_category": "replication_lag",
+   "correct_runbook": "runbook-cascade-root-cause-postgres-primary-replication_lag",
+   "affected_services": [
+    "postgres-primary"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-cascade-feature-flags-9",
+  "alert": "5xx spike across 6 services simultaneously",
+  "timestamp": "2026-03-13T01:16:50Z",
+  "case": "cascading_failure",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "feature-flags",
+   "root_cause_category": "misconfiguration",
+   "correct_runbook": "runbook-cascade-root-cause-feature-flags-misconfiguration",
+   "affected_services": [
+    "api-gateway",
+    "chatbot-orchestrator",
+    "llm-gateway",
+    "mobile-api",
+    "rag-retriever",
+    "recommendation-engine"
+   ],
+   "escalation_team": "platform-infra",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-cascade-inventory-service-10",
+  "alert": "5xx spike across 6 services simultaneously",
+  "timestamp": "2026-02-20T18:47:01Z",
+  "case": "cascading_failure",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "inventory-service",
+   "root_cause_category": "5xx_errors",
+   "correct_runbook": "runbook-cascade-root-cause-inventory-service-5xx_errors",
+   "affected_services": [
+    "cart-service",
+    "checkout-api",
+    "mobile-api",
+    "orders-service",
+    "returns-service",
+    "shipping-service"
+   ],
+   "escalation_team": "commerce-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-cascade-kafka-broker-12",
+  "alert": "5xx spike across 6 services simultaneously",
+  "timestamp": "2026-02-03T18:06:06Z",
+  "case": "cascading_failure",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "kafka-broker",
+   "root_cause_category": "connection_pool_exhaustion",
+   "correct_runbook": "runbook-cascade-root-cause-kafka-broker-connection_pool_exhaustion",
+   "affected_services": [
+    "log-aggregator",
+    "metrics-collector",
+    "notification-service",
+    "orders-service",
+    "returns-service",
+    "shipping-service"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-cascade-postgres-primary-0",
+  "alert": "5xx spike across 6 services simultaneously",
+  "timestamp": "2026-02-01T06:35:37Z",
+  "case": "cascading_failure",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "postgres-primary",
+   "root_cause_category": "disk_full",
+   "correct_runbook": "runbook-cascade-root-cause-postgres-primary-disk_full",
+   "affected_services": [
+    "analytics-api",
+    "api-gateway",
+    "auth-service",
+    "cart-service",
+    "catalog-service",
+    "chatbot-orchestrator"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-cascade-postgres-primary-1",
+  "alert": "5xx spike across 6 services simultaneously",
+  "timestamp": "2026-02-13T17:19:42Z",
+  "case": "cascading_failure",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "postgres-primary",
+   "root_cause_category": "replication_lag",
+   "correct_runbook": "runbook-cascade-root-cause-postgres-primary-replication_lag",
+   "affected_services": [
+    "checkout-api",
+    "ci-pipeline",
+    "config-service",
+    "inventory-service",
+    "mobile-api",
+    "orders-service"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-cascade-postgres-primary-2",
+  "alert": "5xx spike across 6 services simultaneously",
+  "timestamp": "2026-03-11T02:48:01Z",
+  "case": "cascading_failure",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "postgres-primary",
+   "root_cause_category": "connection_pool_exhaustion",
+   "correct_runbook": "runbook-cascade-root-cause-postgres-primary-connection_pool_exhaustion",
+   "affected_services": [
+    "postgres-replica",
+    "pricing-engine",
+    "rag-retriever",
+    "recommendation-engine",
+    "returns-service",
+    "search-service"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-cascade-postgres-primary-3",
+  "alert": "5xx spike across 6 services simultaneously",
+  "timestamp": "2026-01-18T23:11:08Z",
+  "case": "cascading_failure",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "postgres-primary",
+   "root_cause_category": "job_failure",
+   "correct_runbook": "runbook-cascade-root-cause-postgres-primary-job_failure",
+   "affected_services": [
+    "shipping-service",
+    "tracking-service",
+    "user-profile",
+    "warehouse-api",
+    "warehouse-etl",
+    "web-frontend"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-cascade-postgres-replica-7",
+  "alert": "5xx spike across 6 services simultaneously",
+  "timestamp": "2026-01-19T14:24:46Z",
+  "case": "cascading_failure",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "postgres-replica",
+   "root_cause_category": "connection_pool_exhaustion",
+   "correct_runbook": "runbook-cascade-root-cause-postgres-replica-connection_pool_exhaustion",
+   "affected_services": [
+    "analytics-api",
+    "catalog-service",
+    "chatbot-orchestrator",
+    "mobile-api",
+    "rag-retriever",
+    "recommendation-engine"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-cascade-pricing-engine-11",
+  "alert": "5xx spike across 6 services simultaneously",
+  "timestamp": "2026-02-02T19:07:18Z",
+  "case": "cascading_failure",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "pricing-engine",
+   "root_cause_category": "race_condition",
+   "correct_runbook": "runbook-cascade-root-cause-pricing-engine-race_condition",
+   "affected_services": [
+    "cart-service",
+    "checkout-api",
+    "mobile-api",
+    "orders-service",
+    "returns-service",
+    "shipping-service"
+   ],
+   "escalation_team": "commerce-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-cascade-redis-cache-4",
+  "alert": "5xx spike across 6 services simultaneously",
+  "timestamp": "2026-03-11T08:47:52Z",
+  "case": "cascading_failure",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "redis-cache",
+   "root_cause_category": "memory_leak",
+   "correct_runbook": "runbook-cascade-root-cause-redis-cache-memory_leak",
+   "affected_services": [
+    "api-gateway",
+    "auth-service",
+    "cart-service",
+    "catalog-service",
+    "chatbot-orchestrator",
+    "checkout-api"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-cascade-redis-cache-5",
+  "alert": "5xx spike across 6 services simultaneously",
+  "timestamp": "2026-01-31T03:32:49Z",
+  "case": "cascading_failure",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "redis-cache",
+   "root_cause_category": "disk_full",
+   "correct_runbook": "runbook-cascade-root-cause-redis-cache-disk_full",
+   "affected_services": [
+    "feature-flags",
+    "inventory-service",
+    "llm-gateway",
+    "mobile-api",
+    "orders-service",
+    "pricing-engine"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-cascade-redis-cache-6",
+  "alert": "5xx spike across 6 services simultaneously",
+  "timestamp": "2026-03-07T16:40:40Z",
+  "case": "cascading_failure",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "redis-cache",
+   "root_cause_category": "replication_lag",
+   "correct_runbook": "runbook-cascade-root-cause-redis-cache-replication_lag",
+   "affected_services": [
+    "rag-retriever",
+    "recommendation-engine",
+    "returns-service",
+    "search-service",
+    "session-store",
+    "shipping-service"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-cascade-secrets-manager-8",
+  "alert": "5xx spike across 6 services simultaneously",
+  "timestamp": "2026-02-28T10:50:35Z",
+  "case": "cascading_failure",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "secrets-manager",
+   "root_cause_category": "job_failure",
+   "correct_runbook": "runbook-cascade-root-cause-secrets-manager-job_failure",
+   "affected_services": [
+    "api-gateway",
+    "auth-service",
+    "chatbot-orchestrator",
+    "checkout-api",
+    "ci-pipeline",
+    "llm-gateway"
+   ],
+   "escalation_team": "platform-infra",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-analytics-api",
+  "alert": "analytics-api: writes being refused or new work no longer being accepted",
+  "timestamp": "2026-01-24T07:52:48Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "warehouse-etl",
+   "root_cause_category": "disk_full",
+   "correct_runbook": "runbook-analytics-api-warehouse-etl",
+   "affected_services": [
+    "analytics-api"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-api-gateway",
+  "alert": "api-gateway: an elevated 5xx error rate",
+  "timestamp": "2026-03-06T03:36:30Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "auth-service",
+   "root_cause_category": "5xx_errors",
+   "correct_runbook": "runbook-api-gateway-auth-service",
+   "affected_services": [
+    "api-gateway"
+   ],
+   "escalation_team": "identity-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-auth-service",
+  "alert": "auth-service: requests stalling while waiting on a database connection",
+  "timestamp": "2026-03-03T17:24:27Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "postgres-primary",
+   "root_cause_category": "connection_pool_exhaustion",
+   "correct_runbook": "runbook-auth-service-postgres-primary",
+   "affected_services": [
+    "auth-service"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-cart-service",
+  "alert": "cart-service: an elevated 5xx error rate",
+  "timestamp": "2026-02-03T10:39:12Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "redis-cache",
+   "root_cause_category": "5xx_errors",
+   "correct_runbook": "runbook-cart-service-redis-cache",
+   "affected_services": [
+    "cart-service"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-catalog-service",
+  "alert": "catalog-service: an elevated 5xx error rate",
+  "timestamp": "2026-01-28T06:28:12Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "postgres-primary",
+   "root_cause_category": "5xx_errors",
+   "correct_runbook": "runbook-catalog-service-postgres-primary",
+   "affected_services": [
+    "catalog-service"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-chatbot-orchestrator",
+  "alert": "chatbot-orchestrator: requests queueing or being rejected outright",
+  "timestamp": "2026-03-03T17:57:08Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "llm-gateway",
+   "root_cause_category": "rate_limit_exhaustion",
+   "correct_runbook": "runbook-chatbot-orchestrator-llm-gateway",
+   "affected_services": [
+    "chatbot-orchestrator"
+   ],
+   "escalation_team": "ai-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-checkout-api",
+  "alert": "checkout-api: requests stalling while waiting on a database connection",
+  "timestamp": "2026-02-04T02:20:32Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "auth-service",
+   "root_cause_category": "connection_pool_exhaustion",
+   "correct_runbook": "runbook-checkout-api-auth-service",
+   "affected_services": [
+    "checkout-api"
+   ],
+   "escalation_team": "identity-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-ci-pipeline",
+  "alert": "ci-pipeline: a batch or background job no longer producing fresh output",
+  "timestamp": "2026-03-08T08:25:49Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "secrets-manager",
+   "root_cause_category": "job_failure",
+   "correct_runbook": "runbook-ci-pipeline-secrets-manager",
+   "affected_services": [
+    "ci-pipeline"
+   ],
+   "escalation_team": "platform-infra",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-inventory-service",
+  "alert": "inventory-service: an elevated 5xx error rate",
+  "timestamp": "2026-02-01T03:53:30Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "postgres-primary",
+   "root_cause_category": "5xx_errors",
+   "correct_runbook": "runbook-inventory-service-postgres-primary",
+   "affected_services": [
+    "inventory-service"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-llm-gateway",
+  "alert": "llm-gateway: requests queueing or being rejected outright",
+  "timestamp": "2026-01-16T07:33:26Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "secrets-manager",
+   "root_cause_category": "rate_limit_exhaustion",
+   "correct_runbook": "runbook-llm-gateway-secrets-manager",
+   "affected_services": [
+    "llm-gateway"
+   ],
+   "escalation_team": "platform-infra",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-log-aggregator",
+  "alert": "log-aggregator: a batch or background job no longer producing fresh output",
+  "timestamp": "2026-03-04T12:03:15Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "kafka-broker",
+   "root_cause_category": "job_failure",
+   "correct_runbook": "runbook-log-aggregator-kafka-broker",
+   "affected_services": [
+    "log-aggregator"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-mobile-api",
+  "alert": "mobile-api: an elevated 5xx error rate",
+  "timestamp": "2026-01-12T15:46:30Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "api-gateway",
+   "root_cause_category": "5xx_errors",
+   "correct_runbook": "runbook-mobile-api-api-gateway",
+   "affected_services": [
+    "mobile-api"
+   ],
+   "escalation_team": "edge-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-notification-service",
+  "alert": "notification-service: requests to an external provider failing or timing out",
+  "timestamp": "2026-01-13T05:39:54Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "twilio-sms",
+   "root_cause_category": "third_party_outage",
+   "correct_runbook": "runbook-notification-service-twilio-sms",
+   "affected_services": [
+    "notification-service"
+   ],
+   "escalation_team": "growth-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-orders-service",
+  "alert": "orders-service: an elevated 5xx error rate",
+  "timestamp": "2026-02-09T14:20:48Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "postgres-primary",
+   "root_cause_category": "5xx_errors",
+   "correct_runbook": "runbook-orders-service-postgres-primary",
+   "affected_services": [
+    "orders-service"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-postgres-primary",
+  "alert": "postgres-primary: writes being refused or new work no longer being accepted",
+  "timestamp": "2026-02-05T03:01:24Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "postgres-primary",
+   "root_cause_category": "disk_full",
+   "correct_runbook": "runbook-postgres-primary-wal-bloat",
+   "affected_services": [
+    "postgres-primary"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-pricing-engine",
+  "alert": "pricing-engine: an elevated 5xx error rate",
+  "timestamp": "2026-01-09T23:13:28Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "postgres-primary",
+   "root_cause_category": "5xx_errors",
+   "correct_runbook": "runbook-pricing-engine-postgres-primary",
+   "affected_services": [
+    "pricing-engine"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-rag-retriever",
+  "alert": "rag-retriever: requests queueing or being rejected outright",
+  "timestamp": "2026-03-12T13:25:51Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "llm-gateway",
+   "root_cause_category": "rate_limit_exhaustion",
+   "correct_runbook": "runbook-rag-retriever-llm-gateway",
+   "affected_services": [
+    "rag-retriever"
+   ],
+   "escalation_team": "ai-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-recommendation-engine",
+  "alert": "recommendation-engine: requests to an external provider failing or timing out",
+  "timestamp": "2026-02-08T11:29:17Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "llm-gateway",
+   "root_cause_category": "third_party_outage",
+   "correct_runbook": "runbook-recommendation-engine-llm-gateway",
+   "affected_services": [
+    "recommendation-engine"
+   ],
+   "escalation_team": "ai-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-redis-cache",
+  "alert": "redis-cache: gradually increasing memory usage and periodic restarts",
+  "timestamp": "2026-02-09T14:01:29Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "redis-cache",
+   "root_cause_category": "memory_leak",
+   "correct_runbook": "runbook-redis-cache-connection-leak",
+   "affected_services": [
+    "redis-cache"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-returns-service",
+  "alert": "returns-service: an elevated 5xx error rate",
+  "timestamp": "2026-02-16T05:08:24Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "orders-service",
+   "root_cause_category": "5xx_errors",
+   "correct_runbook": "runbook-returns-service-orders-service",
+   "affected_services": [
+    "returns-service"
+   ],
+   "escalation_team": "commerce-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-search-service",
+  "alert": "search-service: requests to an external provider failing or timing out",
+  "timestamp": "2026-02-24T16:54:58Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "postgres-replica",
+   "root_cause_category": "third_party_outage",
+   "correct_runbook": "runbook-search-service-postgres-replica",
+   "affected_services": [
+    "search-service"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-secrets-manager",
+  "alert": "secrets-manager: auth or TLS failures with no code change involved",
+  "timestamp": "2026-03-10T17:48:20Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "secrets-manager",
+   "root_cause_category": "certificate_expiry",
+   "correct_runbook": "runbook-secrets-manager-rotation-failure",
+   "affected_services": [
+    "secrets-manager"
+   ],
+   "escalation_team": "platform-infra",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-shipping-service",
+  "alert": "shipping-service: an elevated 5xx error rate",
+  "timestamp": "2026-03-08T02:51:36Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "orders-service",
+   "root_cause_category": "5xx_errors",
+   "correct_runbook": "runbook-shipping-service-orders-service",
+   "affected_services": [
+    "shipping-service"
+   ],
+   "escalation_team": "commerce-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-tracking-service",
+  "alert": "tracking-service: an elevated 5xx error rate",
+  "timestamp": "2026-01-06T00:36:58Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "postgres-replica",
+   "root_cause_category": "5xx_errors",
+   "correct_runbook": "runbook-tracking-service-postgres-replica",
+   "affected_services": [
+    "tracking-service"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-user-profile",
+  "alert": "user-profile: requests stalling while waiting on a database connection",
+  "timestamp": "2026-01-11T09:36:38Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "postgres-primary",
+   "root_cause_category": "connection_pool_exhaustion",
+   "correct_runbook": "runbook-user-profile-postgres-primary",
+   "affected_services": [
+    "user-profile"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-warehouse-api",
+  "alert": "warehouse-api: an elevated 5xx error rate",
+  "timestamp": "2026-02-15T09:40:42Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "inventory-service",
+   "root_cause_category": "5xx_errors",
+   "correct_runbook": "runbook-warehouse-api-inventory-service",
+   "affected_services": [
+    "warehouse-api"
+   ],
+   "escalation_team": "commerce-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-warehouse-etl",
+  "alert": "warehouse-etl: writes being refused or new work no longer being accepted",
+  "timestamp": "2026-03-14T18:40:16Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "postgres-replica",
+   "root_cause_category": "disk_full",
+   "correct_runbook": "runbook-warehouse-etl-postgres-replica",
+   "affected_services": [
+    "warehouse-etl"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-near-dup-web-frontend",
+  "alert": "web-frontend: an elevated 5xx error rate",
+  "timestamp": "2026-01-21T06:51:56Z",
+  "case": "near_duplicate_pair",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "api-gateway",
+   "root_cause_category": "5xx_errors",
+   "correct_runbook": "runbook-web-frontend-api-gateway",
+   "affected_services": [
+    "web-frontend"
+   ],
+   "escalation_team": "edge-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-no-match-auth-service-5xx_errors",
+  "alert": "auth-service: an elevated 5xx error rate",
+  "timestamp": "2026-02-21T11:51:21Z",
+  "case": "no_matching_runbook",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "auth-service",
+   "root_cause_category": "5xx_errors",
+   "correct_runbook": null,
+   "affected_services": [
+    "auth-service"
+   ],
+   "escalation_team": "identity-platform",
+   "should_page": true,
+   "has_matching_runbook": false
+  }
+ },
+ {
+  "incident_id": "alert-no-match-cart-service-cache_eviction",
+  "alert": "cart-service: elevated latency and a rise in cold-cache misses",
+  "timestamp": "2026-03-14T18:49:00Z",
+  "case": "no_matching_runbook",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "cart-service",
+   "root_cause_category": "cache_eviction",
+   "correct_runbook": null,
+   "affected_services": [
+    "cart-service"
+   ],
+   "escalation_team": "commerce-platform",
+   "should_page": true,
+   "has_matching_runbook": false
+  }
+ },
+ {
+  "incident_id": "alert-no-match-catalog-service-race_condition",
+  "alert": "catalog-service: inconsistent or duplicated state under concurrent load",
+  "timestamp": "2026-03-13T04:15:14Z",
+  "case": "no_matching_runbook",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "catalog-service",
+   "root_cause_category": "race_condition",
+   "correct_runbook": null,
+   "affected_services": [
+    "catalog-service"
+   ],
+   "escalation_team": "commerce-platform",
+   "should_page": true,
+   "has_matching_runbook": false
+  }
+ },
+ {
+  "incident_id": "alert-no-match-cdn-config-5xx_errors",
+  "alert": "cdn-config: an elevated 5xx error rate",
+  "timestamp": "2026-03-06T06:24:10Z",
+  "case": "no_matching_runbook",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "cdn-config",
+   "root_cause_category": "5xx_errors",
+   "correct_runbook": null,
+   "affected_services": [
+    "cdn-config"
+   ],
+   "escalation_team": "edge-platform",
+   "should_page": true,
+   "has_matching_runbook": false
+  }
+ },
+ {
+  "incident_id": "alert-no-match-chatbot-orchestrator-latency_spike",
+  "alert": "chatbot-orchestrator: p99 latency above its SLO target",
+  "timestamp": "2026-03-11T07:07:54Z",
+  "case": "no_matching_runbook",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "chatbot-orchestrator",
+   "root_cause_category": "latency_spike",
+   "correct_runbook": null,
+   "affected_services": [
+    "chatbot-orchestrator"
+   ],
+   "escalation_team": "ai-platform",
+   "should_page": false,
+   "has_matching_runbook": false
+  }
+ },
+ {
+  "incident_id": "alert-no-match-checkout-api-5xx_errors",
+  "alert": "checkout-api: an elevated 5xx error rate",
+  "timestamp": "2026-02-06T23:23:37Z",
+  "case": "no_matching_runbook",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "checkout-api",
+   "root_cause_category": "5xx_errors",
+   "correct_runbook": null,
+   "affected_services": [
+    "checkout-api"
+   ],
+   "escalation_team": "payments-platform",
+   "should_page": true,
+   "has_matching_runbook": false
+  }
+ },
+ {
+  "incident_id": "alert-no-match-ci-pipeline-certificate_expiry",
+  "alert": "ci-pipeline: auth or TLS failures with no code change involved",
+  "timestamp": "2026-01-09T06:10:37Z",
+  "case": "no_matching_runbook",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "ci-pipeline",
+   "root_cause_category": "certificate_expiry",
+   "correct_runbook": null,
+   "affected_services": [
+    "ci-pipeline"
+   ],
+   "escalation_team": "platform-infra",
+   "should_page": false,
+   "has_matching_runbook": false
+  }
+ },
+ {
+  "incident_id": "alert-no-match-config-service-misconfiguration",
+  "alert": "config-service: unexpected behavior with no code change involved",
+  "timestamp": "2026-03-05T08:46:44Z",
+  "case": "no_matching_runbook",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "config-service",
+   "root_cause_category": "misconfiguration",
+   "correct_runbook": null,
+   "affected_services": [
+    "config-service"
+   ],
+   "escalation_team": "platform-infra",
+   "should_page": false,
+   "has_matching_runbook": false
+  }
+ },
+ {
+  "incident_id": "alert-no-match-feature-flags-job_failure",
+  "alert": "feature-flags: a batch or background job no longer producing fresh output",
+  "timestamp": "2026-01-06T06:50:48Z",
+  "case": "no_matching_runbook",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "feature-flags",
+   "root_cause_category": "job_failure",
+   "correct_runbook": null,
+   "affected_services": [
+    "feature-flags"
+   ],
+   "escalation_team": "platform-infra",
+   "should_page": false,
+   "has_matching_runbook": false
+  }
+ },
+ {
+  "incident_id": "alert-no-match-inventory-service-race_condition",
+  "alert": "inventory-service: inconsistent or duplicated state under concurrent load",
+  "timestamp": "2026-03-02T14:36:49Z",
+  "case": "no_matching_runbook",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "inventory-service",
+   "root_cause_category": "race_condition",
+   "correct_runbook": null,
+   "affected_services": [
+    "inventory-service"
+   ],
+   "escalation_team": "commerce-platform",
+   "should_page": true,
+   "has_matching_runbook": false
+  }
+ },
+ {
+  "incident_id": "alert-no-match-kafka-broker-replication_lag",
+  "alert": "kafka-broker: reads returning stale or out-of-date data",
+  "timestamp": "2026-03-08T04:12:42Z",
+  "case": "no_matching_runbook",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "kafka-broker",
+   "root_cause_category": "replication_lag",
+   "correct_runbook": null,
+   "affected_services": [
+    "kafka-broker"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": false,
+   "has_matching_runbook": false
+  }
+ },
+ {
+  "incident_id": "alert-no-match-llm-gateway-quality_degradation",
+  "alert": "llm-gateway: output quality dropping with no traditional error signal",
+  "timestamp": "2026-01-19T13:32:06Z",
+  "case": "no_matching_runbook",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "llm-gateway",
+   "root_cause_category": "quality_degradation",
+   "correct_runbook": null,
+   "affected_services": [
+    "llm-gateway"
+   ],
+   "escalation_team": "ai-platform",
+   "should_page": false,
+   "has_matching_runbook": false
+  }
+ },
+ {
+  "incident_id": "alert-no-match-log-aggregator-misconfiguration",
+  "alert": "log-aggregator: unexpected behavior with no code change involved",
+  "timestamp": "2026-03-05T11:52:04Z",
+  "case": "no_matching_runbook",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "log-aggregator",
+   "root_cause_category": "misconfiguration",
+   "correct_runbook": null,
+   "affected_services": [
+    "log-aggregator"
+   ],
+   "escalation_team": "platform-infra",
+   "should_page": false,
+   "has_matching_runbook": false
+  }
+ },
+ {
+  "incident_id": "alert-no-match-metrics-collector-job_failure",
+  "alert": "metrics-collector: a batch or background job no longer producing fresh output",
+  "timestamp": "2026-02-23T15:58:11Z",
+  "case": "no_matching_runbook",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "metrics-collector",
+   "root_cause_category": "job_failure",
+   "correct_runbook": null,
+   "affected_services": [
+    "metrics-collector"
+   ],
+   "escalation_team": "platform-infra",
+   "should_page": false,
+   "has_matching_runbook": false
+  }
+ },
+ {
+  "incident_id": "alert-no-match-mobile-api-latency_spike",
+  "alert": "mobile-api: p99 latency above its SLO target",
+  "timestamp": "2026-01-05T01:39:56Z",
+  "case": "no_matching_runbook",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "mobile-api",
+   "root_cause_category": "latency_spike",
+   "correct_runbook": null,
+   "affected_services": [
+    "mobile-api"
+   ],
+   "escalation_team": "edge-platform",
+   "should_page": true,
+   "has_matching_runbook": false
+  }
+ },
+ {
+  "incident_id": "alert-vocab-analytics-api-connection_pool_exhaustion-0",
+  "alert": "analytics-api: connection pool exhausted",
+  "timestamp": "2026-02-14T00:13:57Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "analytics-api",
+   "root_cause_category": "connection_pool_exhaustion",
+   "correct_runbook": "runbook-vocab-analytics-api-connection_pool_exhaustion-0",
+   "affected_services": [
+    "analytics-api"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-analytics-api-disk_full-16",
+  "alert": "analytics-api: disk pressure",
+  "timestamp": "2026-01-15T02:15:19Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "analytics-api",
+   "root_cause_category": "disk_full",
+   "correct_runbook": "runbook-vocab-analytics-api-disk_full-16",
+   "affected_services": [
+    "analytics-api"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-analytics-api-job_failure-14",
+  "alert": "analytics-api: job not running",
+  "timestamp": "2026-01-12T23:40:52Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "analytics-api",
+   "root_cause_category": "job_failure",
+   "correct_runbook": "runbook-vocab-analytics-api-job_failure-14",
+   "affected_services": [
+    "analytics-api"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-analytics-api-memory_leak-1",
+  "alert": "analytics-api: OOMKilled",
+  "timestamp": "2026-02-07T12:23:12Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "analytics-api",
+   "root_cause_category": "memory_leak",
+   "correct_runbook": "runbook-vocab-analytics-api-memory_leak-1",
+   "affected_services": [
+    "analytics-api"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-analytics-api-replication_lag-3",
+  "alert": "analytics-api: replica falling behind",
+  "timestamp": "2026-02-05T06:34:55Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "analytics-api",
+   "root_cause_category": "replication_lag",
+   "correct_runbook": "runbook-vocab-analytics-api-replication_lag-3",
+   "affected_services": [
+    "analytics-api"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-api-gateway-5xx_errors-2",
+  "alert": "api-gateway: 5xx spike",
+  "timestamp": "2026-02-14T13:35:31Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "api-gateway",
+   "root_cause_category": "5xx_errors",
+   "correct_runbook": "runbook-vocab-api-gateway-5xx_errors-2",
+   "affected_services": [
+    "api-gateway"
+   ],
+   "escalation_team": "edge-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-api-gateway-deploy_regression-13",
+  "alert": "api-gateway: regression right after deploy",
+  "timestamp": "2026-01-20T20:38:46Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "api-gateway",
+   "root_cause_category": "deploy_regression",
+   "correct_runbook": "runbook-vocab-api-gateway-deploy_regression-13",
+   "affected_services": [
+    "api-gateway"
+   ],
+   "escalation_team": "edge-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-api-gateway-latency_spike-17",
+  "alert": "api-gateway: p99 breach",
+  "timestamp": "2026-01-10T06:57:17Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "api-gateway",
+   "root_cause_category": "latency_spike",
+   "correct_runbook": "runbook-vocab-api-gateway-latency_spike-17",
+   "affected_services": [
+    "api-gateway"
+   ],
+   "escalation_team": "edge-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-api-gateway-misconfiguration-9",
+  "alert": "api-gateway: unexpected behavior with no deploy",
+  "timestamp": "2026-03-04T18:58:18Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "api-gateway",
+   "root_cause_category": "misconfiguration",
+   "correct_runbook": "runbook-vocab-api-gateway-misconfiguration-9",
+   "affected_services": [
+    "api-gateway"
+   ],
+   "escalation_team": "edge-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-auth-service-cache_eviction-10",
+  "alert": "auth-service: cache miss rate up",
+  "timestamp": "2026-01-18T01:21:31Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "auth-service",
+   "root_cause_category": "cache_eviction",
+   "correct_runbook": "runbook-vocab-auth-service-cache_eviction-10",
+   "affected_services": [
+    "auth-service"
+   ],
+   "escalation_team": "identity-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-auth-service-certificate_expiry-12",
+  "alert": "auth-service: TLS handshake failing",
+  "timestamp": "2026-01-24T14:33:25Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "auth-service",
+   "root_cause_category": "certificate_expiry",
+   "correct_runbook": "runbook-vocab-auth-service-certificate_expiry-12",
+   "affected_services": [
+    "auth-service"
+   ],
+   "escalation_team": "identity-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-auth-service-connection_pool_exhaustion-18",
+  "alert": "auth-service: zombie connections piling up",
+  "timestamp": "2026-01-10T12:18:53Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "auth-service",
+   "root_cause_category": "connection_pool_exhaustion",
+   "correct_runbook": "runbook-vocab-auth-service-connection_pool_exhaustion-18",
+   "affected_services": [
+    "auth-service"
+   ],
+   "escalation_team": "identity-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-cart-service-latency_spike-24",
+  "alert": "cart-service: cold start latency",
+  "timestamp": "2026-01-19T04:44:26Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "cart-service",
+   "root_cause_category": "latency_spike",
+   "correct_runbook": "runbook-vocab-cart-service-latency_spike-24",
+   "affected_services": [
+    "cart-service"
+   ],
+   "escalation_team": "commerce-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-cart-service-race_condition-7",
+  "alert": "cart-service: duplicate writes",
+  "timestamp": "2026-01-17T23:35:33Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "cart-service",
+   "root_cause_category": "race_condition",
+   "correct_runbook": "runbook-vocab-cart-service-race_condition-7",
+   "affected_services": [
+    "cart-service"
+   ],
+   "escalation_team": "commerce-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-catalog-service-latency_spike-27",
+  "alert": "catalog-service: noisy neighbor suspected",
+  "timestamp": "2026-01-15T22:46:36Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "catalog-service",
+   "root_cause_category": "latency_spike",
+   "correct_runbook": "runbook-vocab-catalog-service-latency_spike-27",
+   "affected_services": [
+    "catalog-service"
+   ],
+   "escalation_team": "commerce-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-cdn-config-misconfiguration-22",
+  "alert": "cdn-config: health checks flapping",
+  "timestamp": "2026-02-15T21:03:37Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "cdn-config",
+   "root_cause_category": "misconfiguration",
+   "correct_runbook": "runbook-vocab-cdn-config-misconfiguration-22",
+   "affected_services": [
+    "cdn-config"
+   ],
+   "escalation_team": "edge-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-chatbot-orchestrator-quality_degradation-5",
+  "alert": "chatbot-orchestrator: quality score dropped",
+  "timestamp": "2026-03-09T01:10:04Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "chatbot-orchestrator",
+   "root_cause_category": "quality_degradation",
+   "correct_runbook": "runbook-vocab-chatbot-orchestrator-quality_degradation-5",
+   "affected_services": [
+    "chatbot-orchestrator"
+   ],
+   "escalation_team": "ai-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-chatbot-orchestrator-rate_limit_exhaustion-4",
+  "alert": "chatbot-orchestrator: rate limited",
+  "timestamp": "2026-01-05T14:03:43Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "chatbot-orchestrator",
+   "root_cause_category": "rate_limit_exhaustion",
+   "correct_runbook": "runbook-vocab-chatbot-orchestrator-rate_limit_exhaustion-4",
+   "affected_services": [
+    "chatbot-orchestrator"
+   ],
+   "escalation_team": "ai-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-chatbot-orchestrator-upstream_timeout-15",
+  "alert": "chatbot-orchestrator: upstream call hanging",
+  "timestamp": "2026-03-09T17:23:26Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "chatbot-orchestrator",
+   "root_cause_category": "upstream_timeout",
+   "correct_runbook": "runbook-vocab-chatbot-orchestrator-upstream_timeout-15",
+   "affected_services": [
+    "chatbot-orchestrator"
+   ],
+   "escalation_team": "ai-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-checkout-api-upstream_timeout-20",
+  "alert": "checkout-api: circuit breaker tripped",
+  "timestamp": "2026-02-10T03:07:44Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV1",
+   "root_cause_service": "checkout-api",
+   "root_cause_category": "upstream_timeout",
+   "correct_runbook": "runbook-vocab-checkout-api-upstream_timeout-20",
+   "affected_services": [
+    "checkout-api"
+   ],
+   "escalation_team": "payments-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-ci-pipeline-job_failure-19",
+  "alert": "ci-pipeline: queue backlog growing",
+  "timestamp": "2026-02-23T22:53:40Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "ci-pipeline",
+   "root_cause_category": "job_failure",
+   "correct_runbook": "runbook-vocab-ci-pipeline-job_failure-19",
+   "affected_services": [
+    "ci-pipeline"
+   ],
+   "escalation_team": "platform-infra",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-ci-pipeline-misconfiguration-26",
+  "alert": "ci-pipeline: split-brain observed",
+  "timestamp": "2026-01-31T08:49:59Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "ci-pipeline",
+   "root_cause_category": "misconfiguration",
+   "correct_runbook": "runbook-vocab-ci-pipeline-misconfiguration-26",
+   "affected_services": [
+    "ci-pipeline"
+   ],
+   "escalation_team": "platform-infra",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-cloudflare-cdn-third_party_outage-6",
+  "alert": "cloudflare-cdn: vendor outage",
+  "timestamp": "2026-01-29T17:13:50Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "cloudflare-cdn",
+   "root_cause_category": "third_party_outage",
+   "correct_runbook": "runbook-vocab-cloudflare-cdn-third_party_outage-6",
+   "affected_services": [
+    "cloudflare-cdn"
+   ],
+   "escalation_team": "external",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-config-service-job_failure-23",
+  "alert": "config-service: silent failures reported",
+  "timestamp": "2026-02-05T07:46:43Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "config-service",
+   "root_cause_category": "job_failure",
+   "correct_runbook": "runbook-vocab-config-service-job_failure-23",
+   "affected_services": [
+    "config-service"
+   ],
+   "escalation_team": "platform-infra",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-kafka-broker-disk_full-25",
+  "alert": "kafka-broker: write amplification",
+  "timestamp": "2026-03-12T09:38:13Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "kafka-broker",
+   "root_cause_category": "disk_full",
+   "correct_runbook": "runbook-vocab-kafka-broker-disk_full-25",
+   "affected_services": [
+    "kafka-broker"
+   ],
+   "escalation_team": "data-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-llm-gateway-rate_limit_exhaustion-21",
+  "alert": "llm-gateway: requests throttled",
+  "timestamp": "2026-02-17T04:45:29Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "llm-gateway",
+   "root_cause_category": "rate_limit_exhaustion",
+   "correct_runbook": "runbook-vocab-llm-gateway-rate_limit_exhaustion-21",
+   "affected_services": [
+    "llm-gateway"
+   ],
+   "escalation_team": "ai-platform",
+   "should_page": true,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-notification-service-stale_data-11",
+  "alert": "notification-service: stale results returned",
+  "timestamp": "2026-01-19T21:15:39Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV3",
+   "root_cause_service": "notification-service",
+   "root_cause_category": "stale_data",
+   "correct_runbook": "runbook-vocab-notification-service-stale_data-11",
+   "affected_services": [
+    "notification-service"
+   ],
+   "escalation_team": "growth-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ },
+ {
+  "incident_id": "alert-vocab-returns-service-schema_mismatch-8",
+  "alert": "returns-service: schema validation failed",
+  "timestamp": "2026-02-16T08:53:59Z",
+  "case": "vocabulary_mismatch",
+  "ground_truth": {
+   "severity": "SEV2",
+   "root_cause_service": "returns-service",
+   "root_cause_category": "schema_mismatch",
+   "correct_runbook": "runbook-vocab-returns-service-schema_mismatch-8",
+   "affected_services": [
+    "returns-service"
+   ],
+   "escalation_team": "fulfilment-platform",
+   "should_page": false,
+   "has_matching_runbook": true
+  }
+ }
+]

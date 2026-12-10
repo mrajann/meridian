@@ -129,17 +129,30 @@ def run_architecture(
     """Run one architecture on one incident. The session's context carries its
     own telemetry and pager, so use a fresh session per run (the pager records
     pages, and a second run in the same session would see the first's)."""
+    summary, trace, _ = execute(architecture, session, client, max_iterations=max_iterations)
+    return summary, trace
+
+
+def execute(
+    architecture: Architecture,
+    session: IncidentSession,
+    client: ModelClient,
+    *,
+    max_iterations: int | None = None,
+):
+    """`run_architecture`, plus the validated output itself (an IncidentReport,
+    an IncidentPacket, or None), which the eval harness checks and judges."""
     task_time = session.scenario.now
     if architecture == "single":
         config = AgentConfig(max_iterations=max_iterations) if max_iterations else AgentConfig()
         loop = AgentLoop(client, session.toolset(), session.catalog, config=config)
         run = loop.run(incident_task(session.alert, task_time), incident_id=session.alert.doc_id)
-        return summarize_single(session, run.report, run.trace), run.trace
+        return summarize_single(session, run.report, run.trace), run.trace, run.report
     if architecture == "multi":
         iterations = {name: max_iterations for name in ("triage", "investigator", "escalation", "comms")} if max_iterations else None
         pipeline = MultiAgentPipeline(client, session.ctx, session.catalog, iterations=iterations)
         run = pipeline.run(session.alert, task_time, session.alert.doc_id)
-        return summarize_multi(session, run, run.trace), run.trace
+        return summarize_multi(session, run, run.trace), run.trace, run.packet
     raise ValueError(f"unknown architecture '{architecture}'; use 'single' or 'multi'")
 
 

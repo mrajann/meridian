@@ -5,7 +5,7 @@ def test_defaults_when_no_env_file():
     s = Settings(_env_file=None)
     assert s.environment == "development"
     assert s.log_level == "INFO"
-    assert s.anthropic_model == "claude-sonnet-4-5"
+    assert s.anthropic_model == "claude-sonnet-5-5"
     assert s.anthropic_api_key == ""
 
 

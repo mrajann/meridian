@@ -30,3 +30,8 @@ data/chroma/
 
 # Agent run traces (one JSON per run; regenerate by running the agent)
 reports/traces/
+
+# Eval output: mock runs are reproducible; traces are large. Live report.md,
+# results.json and records.jsonl are kept so they can be committed.
+reports/eval/mock/
+reports/eval/*/traces/

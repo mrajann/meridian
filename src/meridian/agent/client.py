@@ -41,6 +41,16 @@ class ModelClient(Protocol):
     ) -> ModelResponse: ...
 
 
+NO_FORCED_TOOL_CHOICE = (
+    "claude-opus-5-5",
+    "claude-sonnet-5-5",
+    "claude-fable-5-1",
+    "claude-fable-5-2",
+    "claude-mythos-5-1",
+    "claude-mythos-5-2",
+)
+
+
 class AnthropicClient:
     """Messages API adapter. The model is fixed at construction."""
 
@@ -57,6 +67,10 @@ class AnthropicClient:
             model=self.model, system=system, messages=messages, tools=tools, max_tokens=max_tokens
         )
         if tool_choice is not None:
+            # These models answer a forced tool with a 400. The loop's final-turn
+            # message already says which tool to call, so ask rather than force.
+            if tool_choice.get("type") in ("tool", "any") and self.model.startswith(NO_FORCED_TOOL_CHOICE):
+                tool_choice = {"type": "auto"}
             kwargs["tool_choice"] = tool_choice
         response = self._client.messages.create(**kwargs)
         usage = response.usage
