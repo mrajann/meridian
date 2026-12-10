@@ -450,3 +450,38 @@ never the live API. The orchestration is a straight line with one conditional
 edge (Triage failure); each agent needs the previous one's output, so LangGraph
 adds structure here more than parallelism. The no-jargon check catches exact
 identifiers only, not paraphrases such as "checkout api".
+
+## Agent evaluation
+
+Scores both architectures on the same labelled incidents and writes a side-by-side report.
+
+```bash
+python -m meridian.evals agents                      # mock model: no API calls, no cost
+python -m meridian.evals agents --live               # real run: 20 incidents, stops at $10
+python -m meridian.evals agents --live --sample 0 --max-cost-usd 50   # all 124
+```
+
+A live run needs `ANTHROPIC_API_KEY` in `.env` and a built index. Output goes to `reports/eval/<mock|live-timestamp>/`:
+`report.md`, `results.json`, `records.jsonl` (written as the run goes) and `traces/`.
+
+**Mock numbers are not measurements of Claude.** The mock is a keyword heuristic that proves the plumbing works.
+
+| Area | What is measured |
+|---|---|
+| Quantitative | severity, root cause service and category, runbook, escalation urgency and team, cascade detection, abstention, latency p50/p95, tokens and cost per incident, retrieval Hit@1 / recall@5 / precision@5 / MRR |
+| LLM judge | five-criterion rubric on the customer update, with the retrieved evidence (four-agent only: the single agent writes no update) |
+| Instruction following | schema compliance, refusal handling, customer-text format constraints |
+
+### Labels
+
+`data/eval/labels.json` has one entry per corpus alert (124; the spec asks for 150). Root cause, runbook and affected
+services are the corpus generator's ground truth. **Severity, should_page and escalation team are derived by the rules in
+`meridian/evals/labels.py`**, so those scores measure agreement with a stated policy, not with human judgement. Edit the
+file to change a label; `python -m meridian.evals labels` regenerates it and discards edits.
+
+### Models
+
+The agents use `ANTHROPIC_MODEL` (default `claude-sonnet-5-5`); the judge uses `--judge-model` (default
+`claude-opus-5-5`). These models reject a forced tool, so on the loop's final turn the client asks with
+`tool_choice: auto` instead. Prices for the cost figures are in `meridian/evals/pricing.py`.
+
