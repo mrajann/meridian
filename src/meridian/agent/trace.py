@@ -17,6 +17,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field, computed_field
 
+from meridian.pricing import cost_usd
+
 TRACE_SCHEMA_VERSION = 1
 
 # How a tool call failed. "tool_error": the tool rejected the call (bad
@@ -79,6 +81,35 @@ class RunTrace(BaseModel):
     @property
     def output_tokens(self) -> int:
         return sum(t.output_tokens for t in self.turns)
+
+    @computed_field
+    @property
+    def cache_read_tokens(self) -> int:
+        return sum(t.cache_read_tokens for t in self.turns)
+
+    @computed_field
+    @property
+    def cache_creation_tokens(self) -> int:
+        return sum(t.cache_creation_tokens for t in self.turns)
+
+    @computed_field
+    @property
+    def model_latency_ms(self) -> float:
+        return round(sum(t.duration_ms for t in self.turns), 3)
+
+    @computed_field
+    @property
+    def tool_latency_ms(self) -> float:
+        return round(sum(c.duration_ms for t in self.turns for c in t.tool_calls), 3)
+
+    @computed_field
+    @property
+    def cost_usd(self) -> float | None:
+        """At list price for `model`; None when the model has no listed price."""
+        return self.cost_at(self.model)
+
+    def cost_at(self, model: str) -> float | None:
+        return cost_usd(model, self.input_tokens, self.output_tokens, self.cache_read_tokens, self.cache_creation_tokens)
 
     @computed_field
     @property
@@ -158,6 +189,12 @@ class PipelineTrace(BaseModel):
     @property
     def tool_errors(self) -> int:
         return sum(a.tool_errors for a in self.agents)
+
+    @computed_field
+    @property
+    def cost_usd(self) -> float | None:
+        costs = [a.cost_usd for a in self.agents]
+        return None if None in costs else sum(costs)
 
     def agent(self, name: str) -> RunTrace | None:
         return next((a for a in self.agents if a.agent == name), None)

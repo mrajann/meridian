@@ -17,7 +17,7 @@ from meridian.agent.client import ModelClient, Usage
 from meridian.agent.session import IncidentSession
 from meridian.evals import checks
 from meridian.evals.judge import CRITERIA, judge_update
-from meridian.evals.pricing import cost_usd
+from meridian.pricing import cost_usd
 from meridian.multiagent.compare import execute
 
 ARCHITECTURES = ("single", "multi")
@@ -107,6 +107,7 @@ def run_eval(
     out_dir: Path,
     max_cost_usd: float | None = None,
     progress: Callable[[str], None] = print,
+    on_run: Callable[[dict, object], None] | None = None,
 ) -> tuple[list[dict], str | None]:
     """Returns (records, reason the run stopped early or None)."""
     unknown = [i for i in incident_ids if i not in sessions or i not in labels]
@@ -146,6 +147,8 @@ def run_eval(
                 records.append(record)
                 log.write(json.dumps(record) + "\n")
                 log.flush()
+                if on_run:
+                    on_run(record, trace)
                 progress(
                     f"{incident_id:<52} {architecture:<6} {summary.status:<9} "
                     f"cause={summary.root_cause_service} {summary.duration_ms / 1000:.1f}s"

@@ -483,5 +483,34 @@ file to change a label; `python -m meridian.evals labels` regenerates it and dis
 
 The agents use `ANTHROPIC_MODEL` (default `claude-sonnet-5-5`); the judge uses `--judge-model` (default
 `claude-opus-5-5`). These models reject a forced tool, so on the loop's final turn the client asks with
-`tool_choice: auto` instead. Prices for the cost figures are in `meridian/evals/pricing.py`.
+`tool_choice: auto` instead. Prices for the cost figures are in `meridian/pricing.py`.
+
+## Observability and agent SLOs
+
+Every eval run, `agent run` and `agent compare` appends one record per run to
+`reports/observability/<mock|live>/history.jsonl`: per-agent latency (model and tool time), tokens, cost, outcome and,
+for eval runs, quality checks against the labels. Traces carry the same per-agent totals.
+
+```bash
+python -m meridian.observability report                  # reports/observability/live/slo.md and slo.json
+python -m meridian.observability baseline                # pin the newest eval batch as the quality baseline
+python -m meridian.observability report --fail-on-page   # exit 1 if any SLO would page
+```
+
+Add `--mode mock` for mock runs. Commit the live `history.jsonl` and `baseline.json` to keep the trend; mock output is
+ignored by git.
+
+| SLO | Bad event | Default target |
+|---|---|---|
+| Task success | a run, or one agent's part of it, that did not complete with valid output | 99% |
+| Quality non-regression | a check that passed in the baseline and fails now, same incident and architecture | 95% |
+
+Burn rate uses the same tiers as `compute_error_budget` (`meridian/slo.py`): 1h/5m and 6h/30m page, 24h/2h and 72h/6h
+ticket. Windows end at the newest recorded run. A long window with fewer than 10 events cannot breach.
+
+Limits worth knowing:
+- These tiers were designed for continuous traffic. With occasional eval batches, several windows see the same batch,
+  so read the burn rate as "how bad was the latest batch".
+- A live model varies between runs, so some regressions are noise. The 5% budget is the tolerance for it.
+- Judge scores count as checks (pass at 4 or above). Judge cost is in the eval report, not in per-agent cost.
 

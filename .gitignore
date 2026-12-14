@@ -35,3 +35,4 @@ reports/traces/
 # results.json and records.jsonl are kept so they can be committed.
 reports/eval/mock/
 reports/eval/*/traces/
+reports/observability/mock/

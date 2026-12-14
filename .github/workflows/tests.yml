@@ -48,7 +48,7 @@ jobs:
         # Exercises the whole harness; the numbers are not model measurements.
         env:
           EMBEDDING_BACKEND: hashing
-        run: python -m meridian.evals agents --out-dir ci-agent-eval
+        run: python -m meridian.evals agents --out-dir ci-agent-eval --history-dir ci-observability
 
       - name: Upload agent eval report
         if: matrix.python-version == '3.13'
@@ -58,3 +58,4 @@ jobs:
           path: |
             ci-agent-eval/report.md
             ci-agent-eval/results.json
+            ci-observability/mock/slo.md
