@@ -27,6 +27,7 @@ which is what produces the 14.4/6/3/1 figures.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any, Callable
 
 SHORT_WINDOW_DIVISOR = 12
 
@@ -82,3 +83,38 @@ def hours_to_exhaustion(remaining_fraction: float, current_burn_rate: float, slo
     if current_burn_rate <= 0:
         return None
     return remaining_fraction * (slo_window_days * 24.0) / current_burn_rate
+
+
+def hours_label(hours: float) -> str:
+    return f"{round(hours * 60)}m" if hours < 1 else f"{hours:g}h"
+
+
+def evaluate_windows(
+    error_ratio: Callable[[float], float | None], budget_fraction: float, window_days: float
+) -> list[dict[str, Any]]:
+    """Burn rate on every tier's long and short window. `error_ratio(hours)` is
+    the share of bad events over the last `hours`, or None when there is not
+    enough data to say; an unknown window never breaches.
+
+    Shared by `compute_error_budget` (service telemetry) and the agent's own
+    SLOs (run history), so both mean the same thing by "burning"."""
+    windows = []
+    for tier, threshold in burn_thresholds(window_days):
+        burns = []
+        for hours in (tier.long_window_hours, tier.short_window_hours):
+            ratio = error_ratio(hours)
+            burns.append(None if ratio is None else burn_rate(ratio, budget_fraction))
+        long_burn, short_burn = burns
+        windows.append(
+            {
+                "tier": tier.name,
+                "long_window": hours_label(tier.long_window_hours),
+                "short_window": hours_label(tier.short_window_hours),
+                "threshold": threshold,
+                "long_burn_rate": None if long_burn is None else round(long_burn, 3),
+                "short_burn_rate": None if short_burn is None else round(short_burn, 3),
+                "breached": None not in burns and long_burn >= threshold and short_burn >= threshold,
+                "action": tier.action,
+            }
+        )
+    return windows

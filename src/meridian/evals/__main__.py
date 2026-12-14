@@ -26,7 +26,9 @@ from meridian.evals.harness import EvalAborted, pick_cases, run_eval
 from meridian.evals.judge import DEFAULT_JUDGE_MODEL
 from meridian.evals.labels import LABELS_PATH, build_labels, load_labels, write_labels
 from meridian.evals.mock import MockModel
-from meridian.evals.pricing import PRICES
+from meridian.observability import history
+from meridian.observability.report import write_report
+from meridian.pricing import PRICES
 from meridian.evals.report import render_markdown
 from meridian.evals.retrieval import DEFAULT_K, evaluate_mode, evaluate_retrieval
 from meridian.indexing.embeddings import get_embedder
@@ -114,6 +116,20 @@ def _agents(args: argparse.Namespace) -> None:
         cap = None
         print(f"MOCK run (no API calls): {len(chosen)} incidents x 2 architectures")
 
+    batch = f"{mode}-{stamp:%Y%m%d-%H%M%S}"
+
+    def track(record: dict, trace) -> None:
+        schema = record["instructions"]["schema"]
+        run = history.from_trace(
+            trace,
+            batch=batch,
+            mode=mode,
+            checks=history.checks_from_eval_record(record),
+            success=schema["final_output_valid"],
+            price_model=price_model,
+        )
+        history.append(run, args.history_dir)
+
     try:
         records, stopped = run_eval(
             open_incidents(settings),
@@ -125,6 +141,7 @@ def _agents(args: argparse.Namespace) -> None:
             judge_price_model=judge_price,
             out_dir=out_dir,
             max_cost_usd=cap,
+            on_run=track,
         )
     except EvalAborted as exc:
         raise SystemExit(f"eval aborted: {exc}") from None
@@ -142,6 +159,9 @@ def _agents(args: argparse.Namespace) -> None:
     (out_dir / "results.json").write_text(json.dumps(results, indent=2))
     (out_dir / "report.md").write_text(render(results, records))
     print(f"\nwrote {out_dir}/report.md, results.json, records.jsonl and traces/")
+    slo_path, rows = write_report(mode, args.history_dir)
+    alerting = sorted({f"{r['architecture']}/{r['scope']} {r['slo']}: {r['status']}" for r in rows if r["status"] in ("page", "ticket")})
+    print(f"wrote {slo_path}" + "".join(f"\n  {line}" for line in alerting))
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -168,6 +188,7 @@ def main(argv: list[str] | None = None) -> None:
     agents.add_argument("--no-judge", action="store_true")
     agents.add_argument("--labels", type=Path, default=LABELS_PATH)
     agents.add_argument("--out-dir", type=Path, default=None)
+    agents.add_argument("--history-dir", type=Path, default=history.DEFAULT_DIR, help="run history for the SLOs")
     agents.set_defaults(func=_agents)
 
     args = parser.parse_args(argv)

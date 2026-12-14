@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 from meridian.agent.client import AnthropicClient
@@ -21,6 +22,7 @@ from meridian.agent.session import IncidentSession, open_incidents
 from meridian.config import settings
 
 ARCHITECTURES = ("single", "multi")
+DEFAULT_TRACE_DIR = Path("reports/traces")
 
 
 def _list(args: argparse.Namespace) -> None:
@@ -69,8 +71,20 @@ def _run(args: argparse.Namespace) -> None:
     args.trace_dir.mkdir(parents=True, exist_ok=True)
     path = args.trace_dir / f"{args.incident}-{args.architecture}-{trace.run_id}.json"
     path.write_text(trace.model_dump_json(indent=2))
+    _record(args, trace, f"cli-{trace.started_at:%Y%m%d-%H%M%S}")
     print(f"trace: {path}")
     raise SystemExit(0 if summary.status in ("completed", "partial") else 1)
+
+
+def _record(args: argparse.Namespace, trace, batch: str) -> None:
+    """Add the run to the SLO history. CLI runs always use the real model and
+    have no labels, so they count towards task success, latency and cost only."""
+    from meridian.observability import history
+
+    directory = args.history_dir
+    if directory is None:  # a redirected trace dir takes its history with it
+        directory = history.DEFAULT_DIR if args.trace_dir == DEFAULT_TRACE_DIR else args.trace_dir / "observability"
+    history.append(history.from_trace(trace, batch=batch, mode="live"), directory)
 
 
 def _pick(sessions: dict[str, IncidentSession], args: argparse.Namespace) -> list[str]:
@@ -91,12 +105,14 @@ def _compare(args: argparse.Namespace) -> None:
     client = _client(args)
     chosen = _pick(sessions, args)
     rows: list[dict] = []
+    batch = f"compare-{datetime.now(timezone.utc):%Y%m%d-%H%M%S}"
     for incident_id in chosen:
         for architecture in ARCHITECTURES:
             # a fresh session per run: each has its own telemetry and pager
             session = sessions[incident_id].fresh()
             summary, trace = run_architecture(architecture, session, client, max_iterations=args.max_iterations)
             rows.append(as_dict(summary, score(summary, session)))
+            _record(args, trace, batch)
             args.trace_dir.mkdir(parents=True, exist_ok=True)
             (args.trace_dir / f"{incident_id}-{architecture}-{trace.run_id}.json").write_text(trace.model_dump_json(indent=2))
             print(f"{incident_id:<48} {architecture:<6} {summary.status:<9} cause={summary.root_cause_service} "
@@ -114,7 +130,8 @@ def main(argv: list[str] | None = None) -> None:
     def common(p):
         p.add_argument("--model", default=None, help="override ANTHROPIC_MODEL")
         p.add_argument("--max-iterations", type=int, default=None, help=f"model-call cap per agent (default {AgentConfig.max_iterations} single, per-agent for multi)")
-        p.add_argument("--trace-dir", type=Path, default=Path("reports/traces"))
+        p.add_argument("--trace-dir", type=Path, default=DEFAULT_TRACE_DIR)
+        p.add_argument("--history-dir", type=Path, default=None, help="run history for the SLOs")
 
     run = sub.add_parser("run", help="investigate one incident")
     run.add_argument("incident")

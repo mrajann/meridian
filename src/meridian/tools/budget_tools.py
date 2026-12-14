@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import timedelta
-from typing import Annotated, Any
+from typing import Annotated
 
 from pydantic import Field
 
@@ -14,10 +14,6 @@ from meridian.tools.registry import tool
 from meridian.tools.types import ServiceName
 
 _SAMPLES_PER_WINDOW = 120
-
-
-def _hours_label(hours: float) -> str:
-    return f"{round(hours * 60)}m" if hours < 1 else f"{hours:g}h"
 
 
 @tool
@@ -65,28 +61,11 @@ def compute_error_budget(
     budget = slo.error_budget_fraction(target)
     now, telemetry = ctx.now, ctx.telemetry
 
-    windows: list[dict[str, Any]] = []
-    for tier, threshold in slo.burn_thresholds(window_days):
-        long_burn = slo.burn_rate(
-            telemetry.error_ratio(service, now - timedelta(hours=tier.long_window_hours), now, _SAMPLES_PER_WINDOW),
-            budget,
-        )
-        short_burn = slo.burn_rate(
-            telemetry.error_ratio(service, now - timedelta(hours=tier.short_window_hours), now, _SAMPLES_PER_WINDOW),
-            budget,
-        )
-        windows.append(
-            {
-                "tier": tier.name,
-                "long_window": _hours_label(tier.long_window_hours),
-                "short_window": _hours_label(tier.short_window_hours),
-                "threshold": threshold,
-                "long_burn_rate": round(long_burn, 3),
-                "short_burn_rate": round(short_burn, 3),
-                "breached": long_burn >= threshold and short_burn >= threshold,
-                "action": tier.action,
-            }
-        )
+    windows = slo.evaluate_windows(
+        lambda hours: telemetry.error_ratio(service, now - timedelta(hours=hours), now, _SAMPLES_PER_WINDOW),
+        budget,
+        window_days,
+    )
 
     window_ratio = telemetry.error_ratio(service, now - timedelta(days=window_days), now, window_days * 24 + 1)
     consumed = slo.budget_consumed(window_ratio, budget)
