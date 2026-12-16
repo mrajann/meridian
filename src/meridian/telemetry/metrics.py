@@ -59,7 +59,7 @@ def available_metrics(catalog: dict[str, ServiceEntry], service: str) -> list[st
         entry.depends_on
     ):
         metrics.append("connection_pool_in_use_percent")
-    if service == "kafka-broker" or "kafka-broker" in entry.depends_on or service == "warehouse-etl":
+    if service in {"kafka-broker", "warehouse-etl", "ci-pipeline"} or "kafka-broker" in entry.depends_on:
         metrics.append("queue_depth")
     return metrics
 

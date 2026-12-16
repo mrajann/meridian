@@ -31,6 +31,9 @@ SOMETIMES_DEPLOY_CAUSED = {
 }
 P_DEPLOY_CAUSED_WHEN_PLAUSIBLE = 0.55
 P_COINCIDENTAL_DEPLOY = 0.45  # a non-causal deploy still lands just before onset
+# A cascade alert reports a simultaneous error spike, so every affected service
+# must show at least this much extra error rate, whatever the root cause is.
+CASCADE_MIN_ERROR_ADD = 0.05
 
 
 @dataclass(frozen=True)
@@ -58,16 +61,22 @@ class Scenario:
     blip: Blip | None
     excluded_doc_ids: frozenset[str]  # corpus docs that would give the answer away
     seed: str
+    error_spike_services: frozenset[str] = frozenset()  # services the alert says are erroring
 
     def effects_for(self, service: str) -> list[tuple[Effect, float, float]]:
         """(effect, amplitude, lag in minutes) applying to `service`."""
         effects = CATEGORY_EFFECTS.get(self.category, [])
         if service == self.root_cause_service:
             return [(e, 1.0, 0.0) for e in effects]
-        if service in self.symptomatic:
-            amplitude, lag = self.symptomatic[service]
-            return [(e, amplitude, lag) for e in effects if e.metric in PROPAGATING_METRICS]
-        return []
+        if service not in self.symptomatic:
+            return []
+        amplitude, lag = self.symptomatic[service]
+        applied = [(e, amplitude, lag) for e in effects if e.metric in PROPAGATING_METRICS]
+        if service in self.error_spike_services:
+            magnitude = max([CASCADE_MIN_ERROR_ADD] + [e.magnitude for e in effects if e.metric == "error_rate"])
+            spike = Effect("error_rate", "add", magnitude, ramp_min=1)
+            applied = [a for a in applied if a[0].metric != "error_rate"] + [(spike, 1.0, lag)]
+        return applied
 
 
 def _base_category(raw: str) -> str:
@@ -143,6 +152,11 @@ def scenario_from_alert(
         blip=blip,
         excluded_doc_ids=frozenset(excluded),
         seed=incident_id,
+        error_spike_services=(
+            frozenset(alert_services) - {root}
+            if meta.get("adversarial_case") == "cascading_failure"
+            else frozenset()
+        ),
     )
 
 

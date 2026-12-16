@@ -1,6 +1,6 @@
 # Retrieval evaluation
 
-Embedder: `sentence-transformers/all-MiniLM-L6-v2` | generated 2026-10-03 08:00 UTC
+Embedder: `sentence-transformers/all-MiniLM-L6-v2` | generated 2026-12-16 19:50 UTC
 
 Ground truth comes from the corpus's own alert metadata (`correct_runbook`, `has_matching_runbook`, `adversarial_case`) -- see `src/meridian/corpus/adversarial.py` and `src/meridian/evals/retrieval.py`. Hit@1/recall/MRR are computed only over alerts that have a correct runbook; alerts with none are covered by the abstention analysis instead. Hit@1 (not precision@k) is the top-of-ranking metric: with exactly one relevant document per query, precision@k is capped at 1/k regardless of retrieval quality, which makes every mode look like it's failing when the ceiling is the metric, not the retriever.
 

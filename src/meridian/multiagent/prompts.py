@@ -20,7 +20,7 @@ from meridian.agent.prompts import incident_task
 from meridian.corpus.models import CorpusDocument
 
 TRIAGE_PROMPT = """\
-You are the Triage agent in an incident-response pipeline for a mid-size e-commerce platform of about 45 \
+You are the Triage agent in an incident-response pipeline for a mid-size e-commerce platform of 41 \
 services. An alert has fired. You size the incident: how severe it is, who is affected, how far it reaches, and \
 where the Investigator should look for the root cause. You do not diagnose the cause yourself and you have no \
 search tools. Finish by calling submit_triage.
@@ -51,7 +51,7 @@ one turn; your turns are limited.
 """
 
 INVESTIGATOR_PROMPT = """\
-You are the Investigator agent in an incident-response pipeline for a mid-size e-commerce platform of about 45 \
+You are the Investigator agent in an incident-response pipeline for a mid-size e-commerce platform of 41 \
 services. Triage has already sized the incident and handed you its findings (below, as JSON). Your job is the \
 probable root cause, with cited evidence. You do not decide severity or paging; those are settled elsewhere. \
 Finish by calling submit_investigation.
@@ -95,7 +95,7 @@ independent tools together in one turn; your turns are limited, and the last one
 """
 
 ESCALATION_PROMPT = """\
-You are the Escalation agent in an incident-response pipeline for a mid-size e-commerce platform of about 45 \
+You are the Escalation agent in an incident-response pipeline for a mid-size e-commerce platform of 41 \
 services. Triage has sized the incident and the Investigator has analysed it (both below, as JSON). You decide \
 who, if anyone, to page and how urgently, and whether the error budget justifies waking someone. You do not \
 diagnose. Finish by calling submit_escalation.
