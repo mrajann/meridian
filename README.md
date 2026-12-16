@@ -29,6 +29,10 @@ python -m meridian.evals retrieval          # run the retrieval eval, writes rep
 pytest
 ```
 
+CI skips 7 tests in `tests/test_embeddings.py` because `sentence-transformers` is not installed there (it pulls in
+torch). CI's retrieval eval also uses the hashing embedder. **Real-embedding behaviour is only verified locally**
+(`pip install -e ".[dev,local-embeddings]"`), and `reports/retrieval_eval.md` is generated that way.
+
 ## Project layout
 
 ```
@@ -57,9 +61,8 @@ catalog. `meridian.graph.DependencyGraph` traverses those edges in either
 direction with configurable depth — `depth=None` (the default) walks the full
 transitive closure, which is what cascade detection needs.
 
-Note: the spec's prose calls this "~45 services," but its own per-layer table
-sums to 41 named services — the catalog matches the table exactly rather than
-padding to 45 with unnamed services.
+The catalog has 41 services, matching the spec's per-layer table. The corpus
+holds catalog *documents* for only 20 of them.
 
 ## Corpus generator
 
@@ -167,6 +170,10 @@ store.build_filter`), and three search modes:
   similarity's very different scales).
 
 ## Retrieval evaluation
+
+Regenerating this eval on 2026-12-16, after increments 6-10, produced identical numbers (only the timestamp in
+`reports/retrieval_eval.md` changed), confirming that the tool layer and everything built on it did not perturb
+retrieval.
 
 `python -m meridian.evals retrieval` runs Hit@1/recall@5/MRR for all three
 modes against the corpus's own alerts, which already carry ground truth
@@ -325,8 +332,11 @@ function of (incident, service, metric, minute) -- and built from each corpus
 alert's labels. Each failure category has a metric signature (a connection
 pool saturating, a disk filling for 90 minutes *before* the incident, a memory
 leak ramping for two hours), and downstream services show weaker, lagged
-symptoms. Deliberately, `quality_degradation`, `stale_data` and `job_failure`
-on services with no queue metric leave every metric untouched, and an
+symptoms. A cascade alert reports a simultaneous error spike, so all of its
+affected services show one, even when the root cause (a failed job) would not
+by itself produce errors. Deliberately, `quality_degradation`, `stale_data` and
+`job_failure` on services with no queue metric leave every metric untouched
+outside those cascades, and an
 unrelated short latency blip appears on another service. Of 124 incidents, 29
 have a deploy that genuinely caused them and 46 have a coincidental deploy
 just before onset; causal and coincidental deploys draw changelog text from
@@ -342,6 +352,17 @@ Each tier also requires a short window (1/12 of the long one) to be burning, so
 alerts reset quickly after a fix. This is the multi-window formulation from
 Google's SRE Workbook, which reproduces those figures; it was implemented from
 that definition, not ported from SLO Studio's source.
+
+It has since been compared with SLO Studio's `js/slo-math.js`: thresholds and window lengths (7, 28, 30 and 90 days),
+budget fractions, burn rates and hours to exhaustion matched in all 63 comparisons. Three behaviours differ:
+
+- **Alert firing (deliberate).** SLO Studio's `firingAlerts` compares one current burn rate with each threshold, a
+  long-window-only check. Meridian requires the long *and* the short window to be burning. That is the more correct
+  form of the SRE Workbook's multi-window alert: it stops paging soon after a problem is fixed, instead of staying
+  lit until the long window drains. Do not "align" Meridian to SLO Studio here.
+- **Status labels.** SLO Studio's `classify` (healthy / watch / warning / critical / breached) is not ported;
+  Meridian returns a `page` / `ticket` / `none` recommendation.
+- **Nothing burning.** Time to exhaustion is `Infinity` in SLO Studio and `None` in Meridian.
 
 **`page_oncall` is simulated**: it records the request in an in-memory `Pager`
 and sends nothing (a test fails if it opens a socket). A repeat for the same
@@ -394,6 +415,12 @@ prompt hash and tool list are recorded so a behaviour change can be attributed.
 The model sits behind a small `ModelClient` interface; tests and CI drive the
 loop with `ScriptedClient` and make no network calls. **The loop has been
 exercised only against that scripted client so far, not against the live API.**
+
+## Demo runs
+
+```bash
+python -m meridian.agent record      # four live four-agent runs, cached to data/demo_runs/ (needs a key; $3 cap)
+```
 
 ## Multi-agent
 

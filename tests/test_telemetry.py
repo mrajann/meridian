@@ -106,6 +106,21 @@ def test_cascade_scenarios_make_every_listed_affected_service_symptomatic(s_scen
 # -------------------------------------------------------------- deploy ground truth
 
 
+def test_every_cascade_shows_the_error_spike_its_alert_reports(s_scenarios, s_documents, s_catalog):
+    cascades = [d for d in s_documents if d.doc_id.startswith("alert-cascade-")]
+    assert len(cascades) == 13
+
+    for alert in cascades:
+        scenario = s_scenarios[alert.doc_id]
+        telemetry = Telemetry(s_catalog, scenario)
+        lags = [scenario.symptomatic[s][1] for s in alert.services]
+        assert max(lags) - min(lags) <= 1.0, f"{alert.doc_id}: errors do not start within 60 seconds"
+        for service in alert.services:
+            samples = [telemetry.value_at(service, "error_rate", scenario.now - timedelta(minutes=k)) for k in range(3)]
+            ratio = sum(x.value for x in samples) / sum(x.expected for x in samples)
+            assert ratio >= 2, f"{alert.doc_id}: {service} error rate is only {ratio:.1f}x normal"
+
+
 def test_a_deploy_can_only_be_the_cause_for_categories_a_deploy_could_cause(s_scenarios):
     plausible = ALWAYS_DEPLOY_CAUSED | SOMETIMES_DEPLOY_CAUSED
     causal = [s for s in s_scenarios.values() if s.deploy_causal]

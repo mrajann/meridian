@@ -24,7 +24,7 @@ Output is a complete incident packet: severity, affected services, probable caus
 
 ## 2. The fictional company — "Meridian"
 
-Mid-size e-commerce platform. ~45 services. This is the world the corpus describes.
+Mid-size e-commerce platform. 41 services (19 tier 2, 14 tier 1, 5 external, 3 tier 3). This is the world the corpus describes.
 
 ### Service catalog
 
@@ -71,12 +71,14 @@ Real incident corpora are not uniformly distributed. A few services cause most o
 
 | Document type | Count | Role |
 |---|---|---|
-| Service catalog entries | 45 | Topology and ownership |
-| Runbooks | 400 | Primary retrieval target |
-| Postmortems | 300 | Historical correlation |
-| Alert definitions | 200 | Trigger context |
-| Ops chat transcripts | 150 | Noisy, realistic retrieval |
-| **Total** | **~1,095 docs** | ≈ 6–8k chunks |
+| Service catalog entries | 20 | Topology and ownership (retrievable documents; the catalog itself has 41 services) |
+| Runbooks | 192 | Primary retrieval target |
+| Postmortems | 103 | Historical correlation |
+| Alert definitions | 124 | Trigger context, and the eval set |
+| Ops chat transcripts | 35 | Noisy, realistic retrieval |
+| **Total** | **474 docs** | 680 chunks |
+
+These are the counts as built. The original targets (about 1,095 documents and 6-8k chunks) were not met.
 
 ### Adversarial cases — build these in deliberately
 
@@ -84,8 +86,8 @@ The corpus is only useful if it contains the situations that break naive retriev
 
 - **Near-duplicate runbooks.** `checkout-5xx-database` and `checkout-5xx-upstream` are 85% similar. Only one is right for a given alert.
 - **Vocabulary mismatch.** Alert says "connection pool exhausted." Runbook says "database connections maxed out." No lexical overlap on the key term.
-- **No matching runbook.** Roughly 10% of eval incidents have no correct runbook in the corpus. The agent must say so rather than retrieve the nearest thing and present it confidently. This is the single most important adversarial case.
-- **Cascading failure.** One postgres-primary incident produces symptoms in six dependent services. Correct answer is one root cause, not six incidents.
+- **No matching runbook.** 15 of the 124 eval incidents (12%) have no correct runbook in the corpus. The agent must say so rather than retrieve the nearest thing and present it confidently. This is the single most important adversarial case.
+- **Cascading failure.** One hub-service incident produces symptoms in six dependent services (13 such sets). Correct answer is one root cause, not six incidents. Known gap: the two `job_failure` cascades show no error or latency change in their dependents, although their alerts report a 5xx spike.
 - **Stale runbook.** A runbook references a service that was decommissioned. Tests whether the agent notices.
 
 ### Generation approach
@@ -100,7 +102,7 @@ Two suites. Both run in CI.
 
 ### Labelled eval set
 
-150 incidents, each with ground truth:
+124 incidents, one per corpus alert, each with ground truth (`data/eval/labels.json`). Root cause, runbook and affected services come from the corpus generator; severity, paging and escalation team are derived by rule, not human-judged:
 
 ```json
 {
@@ -129,7 +131,7 @@ Two suites. Both run in CI.
 | Root cause category accuracy | Did it classify the failure mode |
 | Retrieval precision@5, recall@5, MRR | Retrieval quality |
 | Escalation correctness | Right team, right urgency |
-| Abstention rate | On the 10% with no matching runbook — did it correctly say "no runbook found" |
+| Abstention rate | On the 15 with no matching runbook — did it correctly say "no runbook found" |
 | Cascade detection | One root cause vs many symptoms |
 | p50 / p95 latency | Per incident |
 | Cost per incident | Token spend |
@@ -229,7 +231,7 @@ One branch, one PR, one merge each. Nothing proceeds until the previous incremen
 |---|---|---|
 | 1 | Repo scaffold, venv, config, `.env`, pytest, CI skeleton | `pytest` runs green in Actions |
 | 2 | Service catalog + taxonomy + dependency graph | Graph traversal returns correct dependents for postgres-primary |
-| 3 | Corpus generator | ~1,100 documents on disk, adversarial cases verified present |
+| 3 | Corpus generator | 474 documents on disk, adversarial cases verified present |
 | 4 | Chunking, embedding, Chroma indexing | Index built, similarity search returns sane results |
 | 5 | Retrieval layer + **retrieval evals** | precision@5 and recall@5 measured and reported |
 | 6 | Tool layer | All 11 tools unit tested |

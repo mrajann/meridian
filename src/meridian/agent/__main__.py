@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -122,6 +123,55 @@ def _compare(args: argparse.Namespace) -> None:
     print(f"\n{len(rows)} runs written to {args.out}")
 
 
+# One of each situation worth showing: an ordinary incident, a cascade, a
+# failure no runbook covers, and one that no metric reveals.
+DEMO_INCIDENTS = (
+    "alert-baseline-analytics-api-disk_full",
+    "alert-cascade-postgres-primary-2",
+    "alert-no-match-checkout-api-5xx_errors",
+    "alert-vocab-chatbot-orchestrator-quality_degradation-5",
+)
+
+
+def _record_demo(args: argparse.Namespace) -> None:
+    """Run incidents through the four-agent path and keep everything: the
+    packet, simulated pages, cost and the full trace."""
+    from meridian.multiagent.compare import execute
+
+    sessions = open_incidents(settings)
+    unknown = [i for i in args.incidents if i not in sessions]
+    if unknown:
+        raise SystemExit(f"unknown incident(s) {unknown}")
+    client = _client(args)
+    args.out.mkdir(parents=True, exist_ok=True)
+    batch = f"demo-{datetime.now(timezone.utc):%Y%m%d-%H%M%S}"
+    spent = 0.0
+    for incident_id in args.incidents:
+        if spent >= args.max_cost_usd:
+            raise SystemExit(f"cost cap reached (${spent:.2f}); stopped before {incident_id}")
+        session = sessions[incident_id].fresh()
+        summary, trace, packet = execute("multi", session, client)
+        record = {
+            "incident_id": incident_id,
+            "alert": {"title": session.alert.title, "services": session.alert.services, "body": session.alert.body},
+            "summary": asdict(summary),
+            "cost_usd": trace.cost_usd,
+            "packet": packet.model_dump(mode="json") if packet else None,
+            "pages": [asdict(p) for p in session.ctx.pager.records],
+            "trace": trace.model_dump(mode="json"),
+        }
+        (args.out / f"{incident_id}.json").write_text(json.dumps(record, indent=2, default=str) + "\n")
+        _record(args, trace, batch)
+        spent += trace.cost_usd or 0.0
+        cost = "unknown" if trace.cost_usd is None else f"${trace.cost_usd:.4f}"
+        print(f"{incident_id}: {summary.status} cost={cost} {summary.duration_ms / 1000:.1f}s "
+              f"{summary.failure or ''}", flush=True)
+        if "api_error" in (summary.failure or ""):
+            errors = [t.error for run in trace.agents for t in run.turns if t.error]
+            raise SystemExit(f"stopping, the model call failed: {errors[0] if errors else summary.failure}")
+    print(f"\ntotal cost ${spent:.4f}; wrote {args.out}")
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="python -m meridian.agent", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -145,6 +195,13 @@ def main(argv: list[str] | None = None) -> None:
     compare.add_argument("--out", type=Path, default=Path("reports/architecture_comparison.json"))
     common(compare)
     compare.set_defaults(func=_compare)
+
+    record = sub.add_parser("record", help="run the demo incidents through four agents and cache the traces")
+    record.add_argument("--incidents", nargs="+", default=list(DEMO_INCIDENTS))
+    record.add_argument("--out", type=Path, default=Path("data/demo_runs"))
+    record.add_argument("--max-cost-usd", type=float, default=3.0)
+    common(record)
+    record.set_defaults(func=_record_demo)
 
     args = parser.parse_args(argv)
     args.func(args)
